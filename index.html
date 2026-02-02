@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome - SimpleStore</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-card" id="loginFormContainer">
+            <h2 class="auth-title">Welcome Back</h2>
+            <p class="auth-subtitle">Please sign in to continue</p>
+            
+            <form id="loginForm">
+                <div class="mb-3">
+                    <label class="form-label">Email address</label>
+                    <input type="email" class="form-control" id="loginEmail" required placeholder="john@example.com">
+                </div>
+                <div class="mb-4">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-control" id="loginPassword" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn btn-primary mb-3">Sign In</button>
+            </form>
+            
+            <div class="auth-footer">
+                Don't have an account? <span class="auth-link" onclick="toggleAuth('signup')">Sign Up</span>
+            </div>
+        </div>
+
+        <div class="auth-card" id="signupFormContainer" style="display: none;">
+            <h2 class="auth-title">Create Account</h2>
+            <p class="auth-subtitle">Get started with your free account</p>
+            
+            <form id="signupForm">
+                <div class="mb-3">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-control" id="signupName" required placeholder="John Doe">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Email address</label>
+                    <input type="email" class="form-control" id="signupEmail" required placeholder="john@example.com">
+                </div>
+                <div class="mb-4">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-control" id="signupPassword" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn btn-primary mb-3">Create Account</button>
+            </form>
+            
+            <div class="auth-footer">
+                Already have an account? <span class="auth-link" onclick="toggleAuth('login')">Sign In</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="authToast" class="toast align-items-center text-white bg-danger border-0" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body" id="toastMessage">
+                    Something went wrong.
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="App.js"></script>
+    <script>
+        
+        if (localStorage.getItem('currentUser')) {
+            window.location.href = 'home.html';
+        }
+
+        function toggleAuth(mode) {
+            const loginContainer = document.getElementById('loginFormContainer');
+            const signupContainer = document.getElementById('signupFormContainer');
+            
+            if (mode === 'signup') {
+                loginContainer.style.display = 'none';
+                signupContainer.style.display = 'block';
+            } else {
+                signupContainer.style.display = 'none';
+                loginContainer.style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>
